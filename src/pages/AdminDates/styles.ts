@@ -74,3 +74,26 @@ export const MainCard = styled.div`
   width: 80%;
   margin: 0 auto;
 `;
+
+export const StudentCard = styled.div`
+  width: 80%;
+    margin: 0 auto;
+    background-color: white;
+    border-radius: 0.375rem;
+    box-shadow: 0px 2px 15px 4px #4193FFad;
+    margin-bottom: 5%;
+    margin-top: 5%;
+    padding: 2%;
+`;
+
+export const BoldText = styled.span`
+  font-weight: bold;
+`;
+
+export const ActiveText = styled.span`
+  color: green;
+`;
+
+export const InactiveText = styled.span`
+  color: red;
+`;

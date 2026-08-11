@@ -12,19 +12,24 @@ import {
   where,
 } from "firebase/firestore";
 import {
+  ActiveText,
   BlockButton,
+  BoldText,
   Card,
   Container,
+  InactiveText,
   MainCard,
   MatInput,
   ModifyButton,
   Span,
+  StudentCard,
   StudentLabel,
 } from "./styles";
 import Swal from "sweetalert2";
 
 export function AdminDates() {
   const [studentName, setStudentName] = React.useState("");
+  const [studentEmail, setStudentEmail] = React.useState("");
   const [isActive, setIsActive] = React.useState(false);
   const [evalDate, setEvalDate] = React.useState("");
   const [billDate, setBillDate] = React.useState("");
@@ -66,7 +71,7 @@ export function AdminDates() {
         setMat("");
         setIsLoading(false);
         setMat(cache);
-        getMat();
+        getStudentData();
       });
     } else {
       Swal.fire({
@@ -161,7 +166,7 @@ export function AdminDates() {
     console.log("data", response);
   }
 
-  async function getMat() {
+  async function getStudentData() {
     const studentRef = collection(firestore, "alunos");
     const q = query(studentRef, where("matricula", "==", mat));
     let response: any = [];
@@ -171,12 +176,13 @@ export function AdminDates() {
       response.push(data);
     });
     setStudentName(response[0]?.nome);
+    setStudentEmail(response[0]?.email);
     setIsActive(response[0]?.ativo);
     console.log("aluno", response);
   }
 
   useEffect(() => {
-    getMat();
+    getStudentData();
   }, [mat]);
 
   useEffect(() => {
@@ -197,7 +203,20 @@ export function AdminDates() {
           <Span>Matrícula do aluno</Span>
           <MatInput value={mat} onChange={(e) => setMat(e.target.value)} />
         </Card>
-        <StudentLabel>Nome do aluno: {studentName}</StudentLabel>
+        {studentName && (
+          <StudentCard>
+            <StudentLabel>{studentName}</StudentLabel>
+            <StudentLabel>{studentEmail}</StudentLabel>
+            <StudentLabel>
+              <BoldText>Status:</BoldText>{" "}
+              {isActive ? (
+                <ActiveText>Ativo</ActiveText>
+              ) : (
+                <InactiveText>Inativo</InactiveText>
+              )}
+            </StudentLabel>
+          </StudentCard>
+        )}
         <Card>
           <Span>Data da próxima avaliação</Span>
           <MatInput
