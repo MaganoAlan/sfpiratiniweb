@@ -143,6 +143,12 @@ export const PdfDelete = () => {
     getMat();
   }, [mat]);
 
+  let sortedFiles = [...files].sort((a, b) => {
+    const dateA = new Date(a.date.split(".").reverse().join("-"));
+    const dateB = new Date(b.date.split(".").reverse().join("-"));
+    return dateB - dateA; // Ordena do mais recente para o mais antigo
+  });
+
   return (
     <div className="pdf-uploader-container">
       <form className="upload-form">
@@ -166,14 +172,14 @@ export const PdfDelete = () => {
       </form>
 
       {/* Lista de arquivos */}
-      {files.length > 0 && (
+      {sortedFiles.length > 0 && (
         <div className="files-list">
           <div className="files-title">{studentName || "Aluno"}</div>
-          <div className="files-title">{files.length} avaliação(ões)</div>
+          <div className="files-title">{sortedFiles.length} avaliação(ões)</div>
           {loading && <p>Carregando...</p>}
 
           {/* Agrupar por data */}
-          {[...new Set(files.map((f) => f.date))].map((date) => (
+          {[...new Set(sortedFiles.map((f) => f.date))].map((date) => (
             <div key={date} className="date-group">
               <div className="date-header">
                 <h4 className="files-title">
@@ -181,7 +187,7 @@ export const PdfDelete = () => {
                 </h4>
               </div>
 
-              {files
+              {sortedFiles
                 .filter((f) => f.date === date)
                 .map((file, index) => (
                   <div key={index} className="file-item">

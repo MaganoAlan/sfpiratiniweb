@@ -44,6 +44,7 @@ export const ModifyButton = styled.button<BtnProps>`
   border-radius: 8px;
   cursor: pointer;
   width: 80%;
+  margin-bottom: 4%;
 `;
 
 export const BlockButton = styled.button<BtnProps>`
@@ -55,7 +56,7 @@ export const BlockButton = styled.button<BtnProps>`
   border-radius: 8px;
   cursor: pointer;
   width: 80%;
-  margin-top: 4%;
+  margin-bottom: 4%;
 `;
 
 export const StudentLabel = styled.div`

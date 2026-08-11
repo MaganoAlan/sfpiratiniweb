@@ -33,7 +33,7 @@ export function Footer({ userName }: { userName: string }) {
   }
   return (
     <Container>
-      {userName.toUpperCase() !== "WAGNER CARDOSO" ? (
+      {userName.toUpperCase() !== "ALAN MAGANO" ? (
         <>
           <IconContainer onClick={() => navigate("/minhas-avaliacoes")}>
             <TbGauge size={26} />

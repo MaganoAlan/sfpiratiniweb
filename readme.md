@@ -1,7 +1,8 @@
 # Backlog
-- Edição de ficha do aluno;
+- Upload de lista de exercícios.
 
 # Done
+- Ordenar datas de avaliação;
 - Modo desktop;
 - Menu anúncios;
 - Adicionar data da próxima avaliação;
