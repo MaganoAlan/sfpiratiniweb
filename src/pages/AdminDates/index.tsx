@@ -103,9 +103,13 @@ export function AdminDates() {
         setIsLoading(false);
       });
     } else {
+      await setDoc(doc(firestore, "datasAvaliacao", mat), {
+        matricula: mat,
+        dia: evalDate,
+      });
       Swal.fire({
-        title: "Nenhum documento com esse campo matrícula foi encontrado.",
-        icon: "error",
+        title: "Data de avaliação adicionada com sucesso!",
+        icon: "success",
       });
       setIsLoading(false);
     }
@@ -132,38 +136,52 @@ export function AdminDates() {
         setIsLoading(false);
       });
     } else {
+      await setDoc(doc(firestore, "vencimento", mat), {
+        matricula: mat,
+        dia: billDate,
+      });
       Swal.fire({
-        title: "Nenhum documento com esse campo matrícula foi encontrado.",
-        icon: "error",
+        title: "Data de vencimento adicionada com sucesso!",
+        icon: "success",
       });
       setIsLoading(false);
     }
   }
 
   async function getBillDate() {
-    const studentRef = collection(firestore, "vencimento");
-    const q = query(studentRef, where("matricula", "==", mat));
-    let response: any = [];
-    const res = await getDocs(q);
-    res.forEach((doc) => {
-      const data = doc.data();
-      response.push(data);
-    });
-    setBillDate(response[0]?.dia);
-    console.log("vencimento", response);
+    try {
+      const studentRef = collection(firestore, "vencimento");
+      const q = query(studentRef, where("matricula", "==", mat));
+      let response: any = [];
+      const res = await getDocs(q);
+      res.forEach((doc) => {
+        const data = doc.data();
+        response.push(data);
+      });
+      setBillDate(response[0]?.dia);
+      console.log("vencimento", response);
+    } catch (error) {
+      console.log("Erro ao buscar a data de vencimento:", error);
+      setBillDate(""); // Limpa o estado caso ocorra um erro
+    }
   }
 
   async function getEvalDate() {
-    const studentRef = collection(firestore, "datasAvaliacao");
-    const q = query(studentRef, where("matricula", "==", mat));
-    let response: any = [];
-    const res = await getDocs(q);
-    res.forEach((doc) => {
-      const data = doc.data();
-      response.push(data);
-    });
-    setEvalDate(response[0]?.dia);
-    console.log("data", response);
+    try {
+      const studentRef = collection(firestore, "datasAvaliacao");
+      const q = query(studentRef, where("matricula", "==", mat));
+      let response: any = [];
+      const res = await getDocs(q);
+      res.forEach((doc) => {
+        const data = doc.data();
+        response.push(data);
+      });
+      setEvalDate(response[0]?.dia);
+      console.log("data", response);
+    } catch (error) {
+      console.log("Erro ao buscar a data de avaliação:", error);
+      setEvalDate(""); // Limpa o estado caso ocorra um erro
+    }
   }
 
   async function getStudentData() {
@@ -183,17 +201,16 @@ export function AdminDates() {
 
   useEffect(() => {
     getStudentData();
+    getEvalDate();
+    getBillDate();
   }, [mat]);
 
   useEffect(() => {
-    if (studentName) {
-      getEvalDate();
-      getBillDate();
-    } else {
+    if (mat.length < 4) {
       setEvalDate("");
       setBillDate("");
     }
-  }, [studentName]);
+  }, [mat]);
 
   return (
     <Container>
