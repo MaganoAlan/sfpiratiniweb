@@ -155,7 +155,7 @@ const PdfUploader = () => {
   }, [mat]);
 
   return (
-    <div className="pdf-uploader-container">
+    <div className="pdf-uploader-container1">
       <form onSubmit={handleUpload} className="upload-form">
         <div className="form-group">
           <label htmlFor="matricula">Matrícula do Aluno:</label>

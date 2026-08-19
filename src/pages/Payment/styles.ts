@@ -19,3 +19,13 @@ export const BtnContainer = styled.div`
   width: 25%;
   margin: 0 auto;
 `;
+
+export const EmailLabel = styled.div`
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 5%;
+  margin-top: 25%;
+`;
